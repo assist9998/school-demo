@@ -280,9 +280,6 @@ html[data-demo-design="pro"]:root{
   --sh:0 1px 2px rgba(22,28,51,.05),0 10px 26px -14px rgba(22,28,51,.2);
 }
 html[data-demo-design="pro"] body{background:radial-gradient(120% 40% at 50% 0,#e2e8fb 0,transparent 70%) no-repeat,var(--bg);letter-spacing:-.005em}
-html[data-demo-design="pro"] .header{background:transparent;border-bottom:0;padding-bottom:6px;justify-content:center}
-html[data-demo-design="pro"] .header-title{background:none;-webkit-text-fill-color:var(--text);color:var(--text);font-size:19px;font-weight:700;letter-spacing:-.02em}
-html[data-demo-design="pro"] .header-title svg{color:var(--accent)}
 html[data-demo-design="pro"] .stat-card,html[data-demo-design="pro"] .group-bar,html[data-demo-design="pro"] .att-stat,
 html[data-demo-design="pro"] .child-card,html[data-demo-design="pro"] .child-list-item,html[data-demo-design="pro"] .form-section,
 html[data-demo-design="pro"] .lesson-card,html[data-demo-design="pro"] .hl-card,html[data-demo-design="pro"] .hl-sum>div,html[data-demo-design="pro"] .hl-day{border:0!important;box-shadow:var(--sh)}
@@ -313,8 +310,6 @@ html[data-demo-design="pro"] .lesson-card.tier-5::before{background:var(--g5)}ht
 html[data-demo-design="pro"] .lesson-card.tier-3::before{background:var(--g3)}html[data-demo-design="pro"] .lesson-card.tier-2::before{background:var(--g2)}
 html[data-demo-design="pro"] .grade-badge{border-radius:10px}
 html[data-demo-design="pro"] .toast{background:var(--text);color:#fff;box-shadow:0 12px 30px -10px rgba(22,28,51,.6)}
-html[data-demo-design="pro"] #homeGreeting>div:first-child,html[data-demo-design="pro"] #homeGreeting{border-radius:26px!important}
-html[data-demo-design="pro"] #homeGreeting{background:radial-gradient(140px 140px at 92% -10%,rgba(255,255,255,.22),transparent 70%),radial-gradient(180px 180px at 0 120%,rgba(255,200,120,.28),transparent 70%),linear-gradient(135deg,#1c3a98,#2f5bd9 55%,#4a86ec)!important;box-shadow:0 22px 40px -22px rgba(28,58,152,.9)!important}
 html[data-demo-design="pro"] .hl-day{background:var(--surface);color:var(--text2)}
 html[data-demo-design="pro"] .hl-day.on{background:var(--text);box-shadow:0 8px 16px -8px rgba(22,28,51,.8)!important}
 html[data-demo-design="pro"] .hl-day.on b{color:#fff}
@@ -322,8 +317,50 @@ html[data-demo-design="pro"] .hl-time{width:56px;padding-right:12px;border-right
 html[data-demo-design="pro"] .hl-card{padding:14px 16px 14px 14px}
 html[data-demo-design="pro"] .hl-go{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
 html[data-demo-design="pro"] .hl-chip{font-weight:600}
+
+
+html[data-demo-design="pro"]{--hero:linear-gradient(170deg,#0e1b55 0,#1b3a9a 260px,#2d5bd9 520px)}
+html[data-demo-design="pro"] .header{background:rgba(243,244,248,.86);backdrop-filter:blur(14px);border-bottom:0;padding-bottom:8px;justify-content:center}
+html[data-demo-design="pro"] .header-title{background:none;-webkit-text-fill-color:var(--text);color:var(--text);font-size:19px!important;font-weight:800;letter-spacing:-.025em}
+html[data-demo-design="pro"] .header-title svg{color:var(--accent)}
+html[data-demo-design="pro"] body:has(#screen-home.active) .header{background:var(--hero) fixed}
+html[data-demo-design="pro"] body:has(#screen-home.active) .header-title{-webkit-text-fill-color:#fff;color:#fff}
+html[data-demo-design="pro"] body:has(#screen-home.active) .header-title svg{color:#9fc0ff}
+html[data-demo-design="pro"] #screen-home{padding-top:0}
+html[data-demo-design="pro"] #homeGreeting{background:var(--hero) fixed!important;margin:0 -16px 6px!important;border-radius:0 0 34px 34px!important;padding:6px 22px 26px!important;box-shadow:0 24px 40px -26px rgba(14,27,85,.85)!important;position:relative;overflow:hidden}
+html[data-demo-design="pro"] #homeGreeting::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(120,170,255,.45),transparent 68%);pointer-events:none}
+html[data-demo-design="pro"] #homeGreeting::after{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.32),transparent 68%);pointer-events:none}
+html[data-demo-design="pro"] #homeGreeting>*{position:relative;z-index:1}
+html[data-demo-design="pro"] #homeGreeting [style*="font-size:22px"],html[data-demo-design="pro"] #homeGreeting [style*="font-size:24px"]{letter-spacing:-.02em}
+html[data-demo-design="pro"] .hl-days{margin-top:14px}
+html[data-demo-design="pro"] .hl-sum{background:var(--surface);border-radius:var(--radius);padding:14px;box-shadow:var(--sh);gap:6px;align-items:center}
+html[data-demo-design="pro"] .hl-sum>div{box-shadow:none!important;background:none;padding:0;text-align:left}
+html[data-demo-design="pro"] .hl-sum>div.hl-ring{flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--accent2) var(--p,0%),var(--surface2) 0);display:flex!important;align-items:center;justify-content:center;position:relative;margin-right:8px}
+html[data-demo-design="pro"] .hl-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface)}
+html[data-demo-design="pro"] .hl-ring b{position:relative;font-size:15px!important;text-align:center}
+html[data-demo-design="pro"] .hl-ic{width:44px;height:44px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff}
+html[data-demo-design="pro"] .hl-time{border-right:0;width:50px;padding-right:0}
+html[data-demo-design="pro"] .hl-time b{font-size:14px}
+html[data-demo-design="pro"] .hl-sub{font-size:16px;letter-spacing:-.015em}
+html[data-demo-design="pro"] .avatar{font-weight:800}
+html[data-demo-design="pro"] .section-title{font-size:12px;color:var(--text);opacity:.55}
+html[data-demo-design="pro"] .stat-card,html[data-demo-design="pro"] .group-bar{border-radius:18px}
+html[data-demo-design="pro"] .group-bar-name{font-weight:700}
+html[data-demo-design="pro"] .group-bar-count{font-weight:700;color:var(--text)}
+html[data-demo-design="pro"] .nav-btn.active svg{fill:currentColor;fill-opacity:.18}
+html[data-demo-design="pro"] .modal-name{font-size:22px;letter-spacing:-.02em}
+html[data-demo-design="pro"] .back-btn{font-weight:600;color:var(--accent)}
+html[data-demo-design="pro"] .child-name,html[data-demo-design="pro"] .child-detail-name{font-weight:700;letter-spacing:-.01em}
+@keyframes demoRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html[data-demo-design="pro"] .hl-card,html[data-demo-design="pro"] .child-list-item,html[data-demo-design="pro"] .lesson-card,html[data-demo-design="pro"] .group-bar,html[data-demo-design="pro"] .child-card-wrap{animation:demoRise .42s cubic-bezier(.2,.7,.2,1) both}
+html[data-demo-design="pro"] .hl-card:nth-child(4),html[data-demo-design="pro"] .child-list-item:nth-child(2),html[data-demo-design="pro"] .group-bar:nth-child(2){animation-delay:.05s}
+html[data-demo-design="pro"] .hl-card:nth-child(5),html[data-demo-design="pro"] .child-list-item:nth-child(3),html[data-demo-design="pro"] .group-bar:nth-child(3){animation-delay:.1s}
+html[data-demo-design="pro"] .hl-card:nth-child(6),html[data-demo-design="pro"] .child-list-item:nth-child(4),html[data-demo-design="pro"] .group-bar:nth-child(4){animation-delay:.15s}
+html[data-demo-design="pro"] .hl-card:active,html[data-demo-design="pro"] .child-list-item:active{transform:scale(.985)}
+html[data-demo-design="pro"] #homeGreeting>div:first-child{background:none!important;box-shadow:none!important;border-radius:0!important;padding:8px 0 0!important;margin:0!important;overflow:visible!important}
+html[data-demo-design="pro"] #homeGreeting{padding:4px 22px 28px!important}
 </style>
-<script src="mock.js?v=1796056386"></script>
+<script src="mock.js?v=1796056814"></script>
 </head>
 <body>
 

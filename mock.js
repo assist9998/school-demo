@@ -1117,6 +1117,17 @@ function installHome(win) {
   const doc = win.document;
   const DOW = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const TILES = ["linear-gradient(145deg,#4f7bff,#2a52c9)", "linear-gradient(145deg,#ff8a5c,#e5532b)", "linear-gradient(145deg,#2fc79a,#0c8f6a)", "linear-gradient(145deg,#b07bff,#7a46e0)", "linear-gradient(145deg,#ffc04d,#e08a0a)", "linear-gradient(145deg,#ff6f95,#d93a67)", "linear-gradient(145deg,#38bfe0,#1b86ad)"];
+  const AVA = [["#dfe8ff", "#2a52c9"], ["#ffe5da", "#d4471f"], ["#d9f6ea", "#0b8a63"], ["#eadfff", "#6f3fd4"], ["#fff0cf", "#b87400"], ["#ffdfe8", "#c9325f"], ["#d8f2fa", "#17799c"]];
+  function hash(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+  function tileColor(name) { return TILES[hash(name) % TILES.length]; }
+  function paintAvatars() {
+    doc.querySelectorAll(".avatar:not([data-c])").forEach(a => {
+      const txt = (a.textContent || "").trim(); a.setAttribute("data-c", "1");
+      if (a.style.background || a.style.backgroundColor || !txt) return;
+      const c = AVA[hash(txt) % AVA.length]; a.style.background = c[0]; a.style.color = c[1];
+    });
+  }
   function enhance() {
     const el = doc.getElementById("homeGreeting");
     if (!el) return;
@@ -1139,9 +1150,9 @@ function installHome(win) {
       const chips = [(l.done ? '<span class="hl-chip ok">✓ Заполнен</span>' : '<span class="hl-chip todo">Не заполнен</span>')];
       if (l.is_substitution) chips.push('<span class="hl-chip cov">Замена</span>');
       if (l.subject_overridden) chips.push('<span class="hl-chip cov">Вместо: ' + esc(l.original_subject_name) + "</span>");
-      return '<div class="hl-card" onclick="__demoOpenLesson(' + i + ')"><div class="hl-time"><b>' + esc(l.time_start) + "</b><span>" + esc(l.time_end) + '</span></div><div class="hl-body"><div class="hl-sub">' + esc(l.subject_name) + '</div><div class="hl-cls">' + esc(l.class_name) + "</div>" + chips.join("") + '</div><span class="hl-go">›</span></div>';
+      return '<div class="hl-card" onclick="__demoOpenLesson(' + i + ')"><div class="hl-time"><b>' + esc(l.time_start) + "</b><span>" + esc(l.time_end) + '</span></div><div class="hl-ic" style="background:' + tileColor(l.subject_name) + '">' + esc(String(l.subject_name || "?").trim().charAt(0).toUpperCase()) + '</div><div class="hl-body"><div class="hl-sub">' + esc(l.subject_name) + '</div><div class="hl-cls">' + esc(l.class_name) + "</div>" + chips.join("") + '</div><span class="hl-go">›</span></div>';
     }).join("");
-    box.innerHTML = '<div class="hl-days">' + strip + '</div><div class="hl-sum"><div><b>' + real.length + "</b><span>уроков</span></div><div><b style=\"color:var(--accent2)\">" + done + "</b><span>заполнено</span></div><div><b style=\"color:var(--warning)\">" + (real.length - done) + "</b><span>ждут</span></div></div>" + cards;
+    box.innerHTML = '<div class="hl-days">' + strip + '</div><div class="hl-sum"><div class="hl-ring" style="--p:' + (real.length ? Math.round(100 * done / real.length) : 0) + '%"><b>' + done + "/" + real.length + '</b></div><div><b>' + real.length + "</b><span>уроков</span></div><div><b style=\"color:var(--accent2)\">" + done + "</b><span>заполнено</span></div><div><b style=\"color:var(--warning)\">" + (real.length - done) + "</b><span>ждут</span></div></div>" + cards;
   }
   win.__demoOpenLesson = async function (i) {
     const l = win.eval("todayLessons")[i]; if (!l) return;
@@ -1150,6 +1161,7 @@ function installHome(win) {
     win.openJournalScheduleLessonGrades(l.subject_id, wd, 0, l.schedule_id);
   };
   win.addEventListener("DOMContentLoaded", () => {
+    try { new win.MutationObserver(() => paintAvatars()).observe(doc.body, { childList: true, subtree: true }); paintAvatars(); } catch (e) {}
     const orig = win.renderHomeGreeting;
     if (typeof orig !== "function") return;
     win.renderHomeGreeting = function () { const r = orig.apply(this, arguments); try { enhance(); } catch (e) { console.error("home:", e); } return r; };
