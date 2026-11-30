@@ -1314,7 +1314,7 @@ function browserInit(win) {
   win.addEventListener("DOMContentLoaded", () => { renderPanel = mountSwitcher(win, page, o); });
 }
 
-const DESIGN_DOTS = { pro: ["#f3f4f8", "#2f5bd9"], classic: ["#0f1117", "#4f8ef7"], light: ["#f4f6fb", "#3b6fe0"], emerald: ["#eef7f3", "#0f9d78"], strict: ["#ffffff", "#111111"] };
+const DESIGN_DOTS = { pro: ["#0f4638", "#ffc83d"], classic: ["#0f1117", "#4f8ef7"], light: ["#f4f6fb", "#3b6fe0"], emerald: ["#eef7f3", "#0f9d78"], strict: ["#ffffff", "#111111"] };
 // Две отдельные кнопки сверху телефона: «роль» и «дизайн». Каждая открывает свой маленький список.
 function mountSwitcher(win, page, o) {
   const doc = win.document;
