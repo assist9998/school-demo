@@ -1157,6 +1157,7 @@ function installHome(win) {
   win.__demoOpenLesson = async function (i) {
     const l = win.eval("todayLessons")[i]; if (!l) return;
     const d = new win.Date(), wd = d.getDay() === 0 ? 7 : d.getDay();
+    try { if (!win.eval("journalMySubjects").length) await win.loadJournalMySubjects(); } catch (e) {}
     await win.openJournalTeacherClass(l.class_name);
     win.openJournalScheduleLessonGrades(l.subject_id, wd, 0, l.schedule_id);
   };
