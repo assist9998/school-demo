@@ -1150,7 +1150,7 @@ function installHome(win) {
       const chips = [(l.done ? '<span class="hl-chip ok">✓ Заполнен</span>' : '<span class="hl-chip todo">Не заполнен</span>')];
       if (l.is_substitution) chips.push('<span class="hl-chip cov">Замена</span>');
       if (l.subject_overridden) chips.push('<span class="hl-chip cov">Вместо: ' + esc(l.original_subject_name) + "</span>");
-      return '<div class="hl-card" onclick="__demoOpenLesson(' + i + ')"><div class="hl-time"><b>' + esc(l.time_start) + "</b><span>" + esc(l.time_end) + '</span></div><div class="hl-ic" style="background:' + tileColor(l.subject_name) + '">' + esc(String(l.subject_name || "?").trim().slice(0, 3)) + '</div><div class="hl-body"><div class="hl-sub">' + esc(l.subject_name) + '</div><div class="hl-cls">' + esc(l.class_name) + "</div>" + chips.join("") + '</div><span class="hl-go">›</span></div>';
+      return '<div class="hl-card" onclick="__demoOpenLesson(' + i + ')"><div class="hl-time"><b>' + esc(l.time_start) + "</b><span>" + esc(l.time_end) + '</span></div><div class="hl-ic" style="background:' + tileColor(l.subject_name) + '">' + '<i>' + esc(String(l.subject_name || "?").trim().charAt(0).toUpperCase()) + "</i><u>" + esc(String(l.subject_name || "").trim().slice(1, 3)) + '</u></div><div class="hl-body"><div class="hl-sub">' + esc(l.subject_name) + '</div><div class="hl-cls">' + esc(l.class_name) + "</div>" + chips.join("") + '</div><span class="hl-go">›</span></div>';
     }).join("");
     box.innerHTML = '<div class="hl-days">' + strip + '</div><div class="hl-sum"><div class="hl-ring" style="--p:' + (real.length ? Math.round(100 * done / real.length) : 0) + '%"><b>' + done + "/" + real.length + '</b></div><div><b>' + real.length + "</b><span>уроков</span></div><div><b style=\"color:var(--accent2)\">" + done + "</b><span>заполнено</span></div><div><b style=\"color:var(--warning)\">" + (real.length - done) + "</b><span>ждут</span></div></div>" + cards;
   }
@@ -1172,9 +1172,11 @@ function installHome(win) {
 // ── Браузерная обвязка: подмена Telegram, fetch, часов; роли, дизайны, язык ──
 const API_HOST = "https://api.demo.local";
 const API_HOST_BACKUP = "https://api-backup.demo.local";
-const ROLE_KEY = "demo_role", DESIGN_KEY = "demo_design_v5", LANG_KEY = "demo_lang";
+const ROLE_KEY = "demo_role", DESIGN_KEY = "demo_design_v6", LANG_KEY = "demo_lang";
 const DESIGNS = {
-  pro: { base: "light", ru: "Новая", en: "New" },
+  board: { base: "light", ru: "Доска", en: "Board" },
+  pro: { base: "light", ru: "Журнал", en: "Journal" },
+  blue: { base: "light", ru: "Синяя", en: "Blue" },
   light: { base: "light", ru: "Как в оригинале", en: "Original" },
   emerald: { base: "light", ru: "Изумруд", en: "Emerald" },
   classic: { base: "dark", ru: "Ночь", en: "Night" },
@@ -1217,7 +1219,7 @@ function readOpts(win) {
   const pick = (k, key, ok, def) => { const v = q.get(k) || lsGet(key); return ok(v) ? v : def; };
   const o = {
     role: pick("role", ROLE_KEY, v => !!USERS[v], "teacher"),
-    design: pick("design", DESIGN_KEY, v => !!DESIGNS[v], "pro"),
+    design: pick("design", DESIGN_KEY, v => !!DESIGNS[v], "board"),
     lang: pick("lang", LANG_KEY, v => v === "en" || v === "ru", "ru"),
     embed: q.get("embed") === "1",
   };
@@ -1314,7 +1316,7 @@ function browserInit(win) {
   win.addEventListener("DOMContentLoaded", () => { renderPanel = mountSwitcher(win, page, o); });
 }
 
-const DESIGN_DOTS = { pro: ["#f6f3ea", "#1d3a8a"], classic: ["#0f1117", "#4f8ef7"], light: ["#f4f6fb", "#3b6fe0"], emerald: ["#eef7f3", "#0f9d78"], strict: ["#ffffff", "#111111"] };
+const DESIGN_DOTS = { board: ["#0f4638", "#ffc83d"], blue: ["#1b3a9a", "#4a86ec"], pro: ["#f6f3ea", "#1d3a8a"], classic: ["#0f1117", "#4f8ef7"], light: ["#f4f6fb", "#3b6fe0"], emerald: ["#eef7f3", "#0f9d78"], strict: ["#ffffff", "#111111"] };
 // Две отдельные кнопки сверху телефона: «роль» и «дизайн». Каждая открывает свой маленький список.
 function mountSwitcher(win, page, o) {
   const doc = win.document;
