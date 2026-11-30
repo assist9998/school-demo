@@ -541,8 +541,46 @@ html[data-demo-design="blue"] .week-range-badge span{background:var(--surface);b
 html[data-demo-design="pro"] .hl-ic u,html[data-demo-design="pro"] .hl-ic i{display:inline;text-decoration:none;font-style:normal}
 .hl-ic u{display:none}
 .hl-ic i{font-style:normal}
+
+
+html[data-demo-design="board"]:root{--bg:#f4efe3;--surface:#fffcf4;--ink:#12251d;--chalk:#f6c443;--wood:#b88a4a}
+html[data-demo-design="board"] .header{border-bottom:5px solid var(--wood);box-shadow:0 10px 18px -14px rgba(60,40,10,.7)}
+html[data-demo-design="board"] #homeGreeting{border-bottom:6px solid var(--wood);box-shadow:0 14px 22px -16px rgba(60,40,10,.8)!important}
+html[data-demo-design="board"] body:has(#screen-home.active) .header{border-bottom:0;box-shadow:none}
+html[data-demo-design="board"] .header-title{font-size:15px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+html[data-demo-design="board"] .header-title svg{width:18px;height:18px}
+html[data-demo-design="board"] #homeGreeting [style*="font-size:22px"],html[data-demo-design="board"] #homeGreeting [style*="font-size:24px"]{font-size:30px!important;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+html[data-demo-design="board"] #homeGreeting [style*="rgba(255,255,255,.14)"]{background:rgba(255,255,255,.08)!important;border:1px dashed rgba(255,255,255,.35);border-radius:12px!important}
+html[data-demo-design="board"] .section-title,html[data-demo-design="board"] .group-title{display:flex;align-items:center;gap:8px;letter-spacing:.12em;opacity:.75}
+html[data-demo-design="board"] .section-title::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--chalk);flex-shrink:0}
+html[data-demo-design="board"] .hl-day.on{background:var(--chalk);border:1px solid #d9a521!important;box-shadow:none!important}
+html[data-demo-design="board"] .hl-day{border-color:#e6dcc3!important;background:var(--surface)}
+html[data-demo-design="board"] .hl-day b{font-size:18px}
+html[data-demo-design="board"] .hl-sum{border-radius:16px;background:var(--surface)}
+html[data-demo-design="board"] .hl-sum b{font-weight:800}
+html[data-demo-design="board"] .hl-card{border-radius:16px;padding:13px 14px 13px 12px}
+html[data-demo-design="board"] .hl-ic{border-radius:13px;width:46px;height:46px;font-size:19px;color:#fff6e0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+html[data-demo-design="board"] .hl-sub{font-size:16px;font-weight:700}
+html[data-demo-design="board"] .hl-time b{font-size:15px;letter-spacing:-.01em}
+html[data-demo-design="board"] .hl-chip{font-weight:700;font-size:11.5px}
+html[data-demo-design="board"] .hl-chip.ok{background:#dcebe3;color:#1f4d3e}
+html[data-demo-design="board"] .hl-chip.todo{background:#fbe9bd;color:#8a5a00}
+html[data-demo-design="board"] .hl-chip.cov{background:#dbe4f0;color:#2f4b72}
+html[data-demo-design="board"] .hl-go{background:transparent;width:auto;height:auto;font-size:22px;color:#a89b78;display:block}
+html[data-demo-design="board"] .child-arrow{background:transparent;color:#a89b78;width:auto;height:auto;font-size:20px}
+html[data-demo-design="board"] .child-list-item,html[data-demo-design="board"] .group-bar,html[data-demo-design="board"] .child-card{border-radius:16px}
+html[data-demo-design="board"] .avatar{width:44px;height:44px;border-radius:14px}
+html[data-demo-design="board"] .progress{height:7px;border-radius:7px;background:#ebe3cd}
+html[data-demo-design="board"] .progress-fill{background:linear-gradient(90deg,#2f6b57,#46936f)}
+html[data-demo-design="board"] .btn-primary{border-radius:14px;padding:14px;font-size:15px}
+html[data-demo-design="board"] .btn-secondary{border-radius:14px}
+html[data-demo-design="board"] .nav{background:var(--surface);border-top:1px solid #e6dcc3;box-shadow:0 -10px 24px -20px rgba(60,40,10,.6)}
+html[data-demo-design="board"] .nav-btn{font-size:10.5px;font-weight:600}
+html[data-demo-design="board"] .nav-btn.active svg{background:var(--chalk);border-radius:11px}
+html[data-demo-design="board"] .modal{border-radius:24px 24px 0 0}
+html[data-demo-design="board"] .modal-name{font-weight:800}
 </style>
-<script src="mock.js?v=1796058991"></script>
+<script src="mock.js?v=1796060952"></script>
 </head>
 <body>
 

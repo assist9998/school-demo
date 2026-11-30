@@ -1117,8 +1117,8 @@ function installHome(win) {
   const doc = win.document;
   const DOW = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const TILES = ["linear-gradient(145deg,#4f7bff,#2a52c9)", "linear-gradient(145deg,#ff8a5c,#e5532b)", "linear-gradient(145deg,#2fc79a,#0c8f6a)", "linear-gradient(145deg,#b07bff,#7a46e0)", "linear-gradient(145deg,#ffc04d,#e08a0a)", "linear-gradient(145deg,#ff6f95,#d93a67)", "linear-gradient(145deg,#38bfe0,#1b86ad)"];
-  const AVA = [["#dfe8ff", "#2a52c9"], ["#ffe5da", "#d4471f"], ["#d9f6ea", "#0b8a63"], ["#eadfff", "#6f3fd4"], ["#fff0cf", "#b87400"], ["#ffdfe8", "#c9325f"], ["#d8f2fa", "#17799c"]];
+  const TILES = ["linear-gradient(150deg,#2f6b57,#1f4d3e)", "linear-gradient(150deg,#d99a2b,#b87810)", "linear-gradient(150deg,#c9573b,#a23c24)", "linear-gradient(150deg,#47678f,#2f4b72)", "linear-gradient(150deg,#7b5c8f,#5b416d)", "linear-gradient(150deg,#3f8a8a,#2a6666)", "linear-gradient(150deg,#8a7a3c,#6b5d27)"];
+  const AVA = [["#dcebe3", "#1f4d3e"], ["#f6e6c4", "#8a5a00"], ["#f3d9d0", "#8f3320"], ["#dbe4f0", "#2f4b72"], ["#e8dcee", "#5b416d"], ["#d6ebeb", "#2a6666"], ["#ece6cc", "#6b5d27"]];
   function hash(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
   function tileColor(name) { return TILES[hash(name) % TILES.length]; }
   function paintAvatars() {
