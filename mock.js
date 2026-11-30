@@ -930,6 +930,7 @@ function createApi(ctx) {
       return c ? ok({ child: parentOut(c) }) : fail("not found", 404);
     }
     if (path === "/parent/schedule") { const c = parentChild(Q); return c ? ok({ schedule: S().schedule.filter(e => e.city === c.city && e.class_name === c.group).map(scheduleOut) }) : fail("not found", 404); }
+    if (path === "/parent/lessons") return fail("not used in demo", 404); // дневник сам откатывается на недельное расписание
     if (path === "/parent/subjects") { const c = parentChild(Q); return c ? ok({ subjects: S().subjects.filter(s => s.city === c.city && s.class_name === c.group).map(subjectOut) }) : fail("not found", 404); }
     if (path === "/parent/subject-feed") { const c = parentChild(Q); return c ? ok({ feed: feedFor(c, Q.subject_id) }) : fail("not found", 404); }
     if (path === "/parent/period-grades") {
@@ -1158,10 +1159,10 @@ function installHome(win) {
 // ── Браузерная обвязка: подмена Telegram, fetch, часов; роли, дизайны, язык ──
 const API_HOST = "https://api.demo.local";
 const API_HOST_BACKUP = "https://api-backup.demo.local";
-const ROLE_KEY = "demo_role", DESIGN_KEY = "demo_design_v4", LANG_KEY = "demo_lang";
+const ROLE_KEY = "demo_role", DESIGN_KEY = "demo_design_v5", LANG_KEY = "demo_lang";
 const DESIGNS = {
-  fresh: { base: "light", ru: "Свежая", en: "Fresh" },
-  light: { base: "light", ru: "Светлая", en: "Light" },
+  pro: { base: "light", ru: "Новая", en: "New" },
+  light: { base: "light", ru: "Как в оригинале", en: "Original" },
   emerald: { base: "light", ru: "Изумруд", en: "Emerald" },
   classic: { base: "dark", ru: "Ночь", en: "Night" },
   strict: { base: "light", ru: "Строгая", en: "Strict" },
@@ -1203,7 +1204,7 @@ function readOpts(win) {
   const pick = (k, key, ok, def) => { const v = q.get(k) || lsGet(key); return ok(v) ? v : def; };
   const o = {
     role: pick("role", ROLE_KEY, v => !!USERS[v], "teacher"),
-    design: pick("design", DESIGN_KEY, v => !!DESIGNS[v], "light"),
+    design: pick("design", DESIGN_KEY, v => !!DESIGNS[v], "pro"),
     lang: pick("lang", LANG_KEY, v => v === "en" || v === "ru", "ru"),
     embed: q.get("embed") === "1",
   };
@@ -1300,7 +1301,7 @@ function browserInit(win) {
   win.addEventListener("DOMContentLoaded", () => { renderPanel = mountSwitcher(win, page, o); });
 }
 
-const DESIGN_DOTS = { fresh: ["#eef1fb", "#4f6bf2"], classic: ["#0f1117", "#4f8ef7"], light: ["#f4f6fb", "#3b6fe0"], emerald: ["#eef7f3", "#0f9d78"], strict: ["#ffffff", "#111111"] };
+const DESIGN_DOTS = { pro: ["#f3f4f8", "#2f5bd9"], classic: ["#0f1117", "#4f8ef7"], light: ["#f4f6fb", "#3b6fe0"], emerald: ["#eef7f3", "#0f9d78"], strict: ["#ffffff", "#111111"] };
 // Две отдельные кнопки сверху телефона: «роль» и «дизайн». Каждая открывает свой маленький список.
 function mountSwitcher(win, page, o) {
   const doc = win.document;

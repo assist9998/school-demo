@@ -271,8 +271,59 @@ html[data-demo-design="fresh"] .progress-fill{border-radius:8px}
 .hl-chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin:6px 6px 0 0}
 .hl-chip.ok{background:var(--g5-bg);color:var(--g5)} .hl-chip.todo{background:var(--g3-bg);color:var(--g3)} .hl-chip.cov{background:var(--g4-bg);color:var(--g4)}
 .hl-go{color:var(--text2);font-size:20px}
+
+
+html[data-demo-design="pro"]:root{
+  --bg:#f3f4f8;--surface:#ffffff;--surface2:#eceef6;--accent:#2f5bd9;--accent2:#12a37a;--danger:#e2483f;--warning:#e09a12;
+  --text:#161c33;--text2:#6a7088;--border:#e6e8f1;--radius:20px;--radius-sm:14px;--grad1:#2f5bd9;--grad2:#4a86ec;
+  --g5:#0c9a71;--g5-bg:rgba(18,163,122,.13);--g4:#2f5bd9;--g4-bg:rgba(47,91,217,.12);--g3:#b57600;--g3-bg:rgba(224,154,18,.15);--g2:#d63a32;--g2-bg:rgba(226,72,63,.12);
+  --sh:0 1px 2px rgba(22,28,51,.05),0 10px 26px -14px rgba(22,28,51,.2);
+}
+html[data-demo-design="pro"] body{background:radial-gradient(120% 40% at 50% 0,#e2e8fb 0,transparent 70%) no-repeat,var(--bg);letter-spacing:-.005em}
+html[data-demo-design="pro"] .header{background:transparent;border-bottom:0;padding-bottom:6px;justify-content:center}
+html[data-demo-design="pro"] .header-title{background:none;-webkit-text-fill-color:var(--text);color:var(--text);font-size:19px;font-weight:700;letter-spacing:-.02em}
+html[data-demo-design="pro"] .header-title svg{color:var(--accent)}
+html[data-demo-design="pro"] .stat-card,html[data-demo-design="pro"] .group-bar,html[data-demo-design="pro"] .att-stat,
+html[data-demo-design="pro"] .child-card,html[data-demo-design="pro"] .child-list-item,html[data-demo-design="pro"] .form-section,
+html[data-demo-design="pro"] .lesson-card,html[data-demo-design="pro"] .hl-card,html[data-demo-design="pro"] .hl-sum>div,html[data-demo-design="pro"] .hl-day{border:0!important;box-shadow:var(--sh)}
+html[data-demo-design="pro"] .child-card.present{box-shadow:0 0 0 2px rgba(18,163,122,.5),var(--sh)!important}
+html[data-demo-design="pro"] .child-list-item.filled{box-shadow:inset 3px 0 0 var(--accent2),var(--sh)!important}
+html[data-demo-design="pro"] .section-title,html[data-demo-design="pro"] .group-title{font-size:11.5px;font-weight:700;letter-spacing:.09em}
+html[data-demo-design="pro"] .stat-num{font-weight:700;letter-spacing:-.03em}
+html[data-demo-design="pro"] .avatar{background:linear-gradient(145deg,#e4ebff,#d3defb);color:var(--accent);font-weight:700}
+html[data-demo-design="pro"] .progress{height:8px;border-radius:8px}
+html[data-demo-design="pro"] .progress-fill{border-radius:8px;background:linear-gradient(90deg,var(--accent2),#35c79a)}
+html[data-demo-design="pro"] .filter-btn,html[data-demo-design="pro"] .week-arrow-btn,html[data-demo-design="pro"] .tab-btn{background:var(--surface);border:0;box-shadow:0 1px 2px rgba(22,28,51,.08);color:var(--text2);font-weight:500}
+html[data-demo-design="pro"] .filter-btn.active,html[data-demo-design="pro"] .tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 6px 14px -6px rgba(47,91,217,.7)}
+html[data-demo-design="pro"] .btn-primary{background:linear-gradient(135deg,#2a52c9,#3f78e6);box-shadow:0 10px 20px -10px rgba(47,91,217,.8);border-radius:var(--radius-sm);font-weight:600}
+html[data-demo-design="pro"] .btn-secondary{border:0;background:var(--surface2);color:var(--text);border-radius:var(--radius-sm)}
+html[data-demo-design="pro"] .bottom-action{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-top:0;box-shadow:0 -8px 24px -16px rgba(22,28,51,.3)}
+html[data-demo-design="pro"] .nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:0;box-shadow:0 -10px 30px -18px rgba(22,28,51,.35)}
+html[data-demo-design="pro"] .nav-btn{font-weight:500;gap:3px;position:relative}
+html[data-demo-design="pro"] .nav-btn.active{color:var(--accent);font-weight:700}
+html[data-demo-design="pro"] .nav-btn.active svg{background:rgba(47,91,217,.13);border-radius:12px;padding:5px;box-sizing:content-box;margin:-5px}
+html[data-demo-design="pro"] .modal{border-radius:28px 28px 0 0;border-top:0;box-shadow:0 -20px 50px -20px rgba(22,28,51,.4)}
+html[data-demo-design="pro"] .modal-handle{width:42px;height:4px;background:#d5d9e6}
+html[data-demo-design="pro"] .modal-overlay{background:rgba(22,28,51,.5);backdrop-filter:blur(2px)}
+html[data-demo-design="pro"] .form-input,html[data-demo-design="pro"] .form-select{border:1.5px solid transparent;background:var(--surface2)}
+html[data-demo-design="pro"] .form-input:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,91,217,.12)}
+html[data-demo-design="pro"] .lesson-card{border-left:0;position:relative;padding-left:18px}
+html[data-demo-design="pro"] .lesson-card::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--border)}
+html[data-demo-design="pro"] .lesson-card.tier-5::before{background:var(--g5)}html[data-demo-design="pro"] .lesson-card.tier-4::before{background:var(--g4)}
+html[data-demo-design="pro"] .lesson-card.tier-3::before{background:var(--g3)}html[data-demo-design="pro"] .lesson-card.tier-2::before{background:var(--g2)}
+html[data-demo-design="pro"] .grade-badge{border-radius:10px}
+html[data-demo-design="pro"] .toast{background:var(--text);color:#fff;box-shadow:0 12px 30px -10px rgba(22,28,51,.6)}
+html[data-demo-design="pro"] #homeGreeting>div:first-child,html[data-demo-design="pro"] #homeGreeting{border-radius:26px!important}
+html[data-demo-design="pro"] #homeGreeting{background:radial-gradient(140px 140px at 92% -10%,rgba(255,255,255,.22),transparent 70%),radial-gradient(180px 180px at 0 120%,rgba(255,200,120,.28),transparent 70%),linear-gradient(135deg,#1c3a98,#2f5bd9 55%,#4a86ec)!important;box-shadow:0 22px 40px -22px rgba(28,58,152,.9)!important}
+html[data-demo-design="pro"] .hl-day{background:var(--surface);color:var(--text2)}
+html[data-demo-design="pro"] .hl-day.on{background:var(--text);box-shadow:0 8px 16px -8px rgba(22,28,51,.8)!important}
+html[data-demo-design="pro"] .hl-day.on b{color:#fff}
+html[data-demo-design="pro"] .hl-time{width:56px;padding-right:12px;border-right:1px solid var(--border)}
+html[data-demo-design="pro"] .hl-card{padding:14px 16px 14px 14px}
+html[data-demo-design="pro"] .hl-go{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+html[data-demo-design="pro"] .hl-chip{font-weight:600}
 </style>
-<script src="mock.js?v=1795785996"></script>
+<script src="mock.js?v=1796056386"></script>
 </head>
 <body>
 
@@ -3006,7 +3057,7 @@ async function openChildDiary(childId) {
     const n = new Date();
     _diaryState = {
       childId, token: data.token,
-      subjects: [], schedule: [], feedByDate: {},
+      subjects: [], schedule: [], feedByDate: {}, lessonsByDate: null,
       calView: {year: n.getFullYear(), month: n.getMonth()},
       selectedDate: null,
     };
@@ -3033,6 +3084,11 @@ async function loadDiaryData() {
     const data = await resp.json();
     s.schedule = data.ok ? data.schedule : [];
   } catch(e) { console.error("diary schedule error:", e); }
+  try {
+    const resp = await fetch(diaryUrl("/parent/lessons?child_id=" + s.childId + diaryLessonsRange()), {headers: authHeaders()});
+    const data = await resp.json();
+    s.lessonsByDate = data.ok ? data.lessons : null;
+  } catch(e) { console.error("diary lessons error:", e); s.lessonsByDate = null; }
   await Promise.all(s.subjects.map(async sub => {
     try {
       const resp = await fetch(diaryUrl("/parent/subject-feed?child_id=" + s.childId + "&subject_id=" + sub.id), {headers: authHeaders()});
@@ -3043,6 +3099,12 @@ async function loadDiaryData() {
       });
     } catch(e) { console.error("diary subject-feed error:", e); }
   }));
+}
+
+function diaryLessonsRange() {
+  const n = new Date();
+  const y = n.getMonth() >= 7 ? n.getFullYear() : n.getFullYear() - 1;
+  return "&date_from=01.08." + y + "&date_to=31.07." + (y + 1);
 }
 
 function diaryBack() { openModal(_diaryState.childId); }
@@ -3116,7 +3178,9 @@ function diaryDayDetailHtml(dateStr) {
   const d = dmyToDate(dateStr);
   const jsDow = d.getDay();
   const isoDow = jsDow === 0 ? 7 : jsDow;
-  const lessons = s.schedule.filter(e => e.weekday === isoDow).slice()
+  const lessons = (s.lessonsByDate
+      ? (s.lessonsByDate[dateStr] || []).slice()
+      : s.schedule.filter(e => e.weekday === isoDow).slice())
     .sort((a, b) => (a.time_start || "").localeCompare(b.time_start || ""));
 
   const feedBySubject = {};
@@ -4315,10 +4379,14 @@ async function addJournalSubject() {
 async function deleteJournalSubject(id) {
   const s = journalSubjects.find(x => x.id === id);
   const name = s ? s.name : "предмет";
-  if(!confirm("Удалить «" + name + "»? Все оценки, темы уроков и домашние задания по этому предмету останутся в базе, но пропадут из журнала. Отменить нельзя.")) return;
+  if(!confirm("Удалить предмет «" + name + "»? Удалить можно только предмет, по которому ещё ничего не внесено.")) return;
   try {
     const resp = await fetch(API_URL + "/journal/subjects?id=" + id, {method: "DELETE", headers: authHeaders()});
     const d = await resp.json();
+    if(d.error === "has_data") {
+      alert("По предмету «" + name + "» уже есть оценки, темы или посещаемость — удалить нельзя, иначе они сотрутся. Предмет можно переименовать или убрать из расписания.");
+      return;
+    }
     if(!d.ok) throw new Error(d.error);
     await loadJournalClassData();
   } catch(e) {
