@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex,nofollow">
+  <title>Art studio booking form (demo)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow:#FFD93D;--orange:#FF6B35;--pink:#FF6B9D;--blue:#4ECDC4;
+      --purple:#A855F7;--green:#6BCB77;--cream:#FFF8F0;--white:#FFFFFF;
+      --dark:#2D2D2D;--gray:#6B7280;--radius:18px;
+      --shadow:0 8px 32px rgba(0,0,0,0.10);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);
+      background-image:radial-gradient(circle at 10% 15%,#FFD93D33 0%,transparent 40%),
+      radial-gradient(circle at 90% 80%,#FF6B9D22 0%,transparent 40%),
+      radial-gradient(circle at 60% 10%,#4ECDC422 0%,transparent 35%);
+      min-height:100vh;padding:32px 16px 60px}
+    .doodles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .doodle{position:absolute;font-size:clamp(24px,4vw,48px);opacity:.18;animation:float 6s ease-in-out infinite}
+    .doodle:nth-child(1){top:5%;left:3%;animation-delay:0s}
+    .doodle:nth-child(2){top:12%;right:5%;animation-delay:1s}
+    .doodle:nth-child(3){top:40%;left:1%;animation-delay:2s}
+    .doodle:nth-child(4){top:60%;right:2%;animation-delay:.5s}
+    .doodle:nth-child(5){top:80%;left:5%;animation-delay:1.5s}
+    .doodle:nth-child(6){top:88%;right:6%;animation-delay:2.5s}
+    .doodle:nth-child(7){top:25%;left:8%;animation-delay:3s}
+    .doodle:nth-child(8){top:70%;right:8%;animation-delay:1.2s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+    .card{position:relative;z-index:1;max-width:580px;margin:0 auto;background:var(--white);
+      border-radius:28px;box-shadow:var(--shadow),0 2px 0 6px #FFD93D44;overflow:hidden}
+    .header{background:linear-gradient(135deg,var(--orange) 0%,var(--pink) 60%,var(--purple) 100%);
+      padding:28px 32px 20px;text-align:center;position:relative;overflow:hidden}
+    .header::before{content:'';position:absolute;bottom:-1px;left:0;right:0;height:24px;
+      background:var(--white);border-radius:50% 50% 0 0/100% 100% 0 0}
+    .header-emoji{font-size:3rem;display:block;margin-bottom:6px;animation:wiggle 2s ease-in-out infinite}
+    @keyframes wiggle{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.1)}}
+    .header h1{font-family:'Baloo 2',cursive;font-size:clamp(1.4rem,5vw,2rem);font-weight:800;
+      color:var(--white);line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.18)}
+    .header h1 span{display:block;font-size:.7em;font-weight:600;opacity:.92}
+    .address-bar{background:rgba(255,255,255,.2);backdrop-filter:blur(4px);
+      margin:10px 0 0;border-radius:12px;padding:7px 14px;
+      font-size:.78rem;color:var(--white);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+    .tabs{display:flex;gap:0;border-bottom:3px solid #F0E6D8;background:var(--white)}
+    .tab-btn{flex:1;padding:14px 8px 12px;border:none;background:none;cursor:pointer;
+      font-family:'Baloo 2',cursive;font-size:.82rem;font-weight:700;color:var(--gray);
+      border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;line-height:1.3}
+    .tab-btn:hover{color:var(--orange);background:#FFF8F0}
+    .tab-btn.active{color:var(--orange);border-bottom-color:var(--orange);background:#FFF8F0}
+    .spots-bar{margin:16px 24px 0;background:#FFF3E0;border-radius:50px;padding:10px 18px;
+      display:flex;align-items:center;gap:10px;border:2px solid var(--yellow);transition:all .3s}
+    .spots-dots{display:flex;gap:4px;flex-wrap:wrap}
+    .dot{width:13px;height:13px;border-radius:50%;background:var(--green);box-shadow:0 2px 4px rgba(107,203,119,.4);transition:background .3s}
+    .dot.taken{background:#E5E7EB;box-shadow:none}
+    .spots-text{font-size:.82rem;font-weight:700;color:var(--orange);margin-left:4px}
+    .spots-text small{display:block;font-weight:400;color:var(--gray);font-size:.73rem}
+    .class-banner{margin:14px 24px 0;border-radius:14px;padding:14px 16px;
+      display:flex;align-items:flex-start;gap:12px;font-size:.82rem;font-weight:700;transition:all .3s}
+    .class-banner.style-free{background:#FAF5FF;border:2px solid #D8B4FE;color:#7E22CE}
+    .class-banner.style-blue{background:#F0FDFE;border:2px solid #67E8F9;color:#0E7490}
+    .class-banner.style-green{background:#F0FDF4;border:2px solid #86EFAC;color:#15803D}
+    .class-banner-icon{font-size:1.6rem;flex-shrink:0}
+    .class-banner-info{flex:1}
+    .class-banner-title{font-size:.9rem;margin-bottom:3px}
+    .class-banner-detail{font-weight:400;font-size:.77rem;opacity:.85;line-height:1.5}
+    .class-banner-schedule{font-size:.75rem;font-weight:700;margin-top:5px;
+      background:rgba(255,255,255,.6);border-radius:8px;padding:4px 10px;display:inline-block}
+    .perks{margin:14px 24px 0;border-radius:14px;padding:14px 16px;
+      background:#F0FDF4;border:2px solid #86EFAC}
+    .perks-title{font-family:'Baloo 2',cursive;font-size:.9rem;font-weight:800;
+      color:#15803D;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .perk-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:.8rem;color:#166534}
+    .perk-item:last-child{margin-bottom:0}
+    .perk-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+    .perk-text strong{display:block;font-weight:700;font-size:.82rem}
+    .perk-text span{color:#15803D;opacity:.8}
+    .price-reveal{margin:16px 0 0;border-radius:14px;padding:12px 16px;
+      text-align:center;font-family:'Baloo 2',cursive;font-weight:800;font-size:1.05rem}
+    .price-reveal.style-free{background:#FAF5FF;border:2px solid #D8B4FE;color:#7E22CE}
+    .price-reveal.style-blue{background:#F0FDFE;border:2px solid #67E8F9;color:#0E7490}
+    .price-reveal.style-green{background:#F0FDF4;border:2px solid #86EFAC;color:#15803D}
+    .price-reveal small{display:block;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:400;margin-top:3px;opacity:.85}
+    .form-body{padding:20px 24px 28px}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+    .section-label{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:800;color:var(--orange);
+      margin:18px 0 10px;display:flex;align-items:center;gap:6px}
+    .section-label:first-child{margin-top:0}
+    .field{margin-bottom:13px}
+    label{display:block;font-size:.82rem;font-weight:700;color:var(--dark);margin-bottom:5px}
+    label .vi{color:var(--gray);font-weight:400;font-size:.78rem;margin-left:4px}
+    input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;
+      padding:11px 16px;border:2.5px solid #E5E7EB;border-radius:var(--radius);
+      font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--dark);background:var(--white);
+      transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(78,205,196,.15)}
+    input::placeholder,textarea::placeholder{color:#B0B7C0}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .date-options{display:flex;flex-direction:column;gap:10px}
+    .date-card{display:flex;align-items:center;gap:12px;border:2.5px solid #E5E7EB;
+      border-radius:var(--radius);padding:11px 14px;cursor:pointer;transition:all .2s}
+    .date-card:hover{border-color:var(--blue);background:#F0FFFE}
+    .date-card input[type=radio]{display:none}
+    .date-card.selected{border-color:var(--orange);background:linear-gradient(135deg,#FFF3E0,#FFF8F0);
+      box-shadow:0 4px 12px rgba(255,107,53,.15)}
+    .date-card.disabled{opacity:.5;cursor:not-allowed}
+    .date-emoji{font-size:1.6rem}
+    .date-info{flex:1}
+    .date-en{font-weight:700;font-size:.9rem;color:var(--dark)}
+    .date-vi{font-size:.75rem;color:var(--gray)}
+    .date-spots{font-size:.73rem;font-weight:700;margin-top:2px}
+    .date-time-badge{font-size:.75rem;font-weight:700;background:var(--yellow);border-radius:8px;
+      padding:3px 9px;color:#7A5A00;white-space:nowrap}
+    .check-circle{width:20px;height:20px;border-radius:50%;border:2.5px solid #E5E7EB;
+      background:var(--white);display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;transition:all .2s}
+    .date-card.selected .check-circle{background:var(--orange);border-color:var(--orange)}
+    .check-circle::after{content:'✓';color:var(--white);font-size:.7rem;font-weight:900;opacity:0;transition:opacity .2s}
+    .date-card.selected .check-circle::after{opacity:1}
+    textarea{resize:vertical;min-height:68px}
+    .btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--orange),var(--pink));
+      color:var(--white);border:none;border-radius:var(--radius);font-family:'Baloo 2',cursive;
+      font-size:1.1rem;font-weight:800;cursor:pointer;margin-top:20px;
+      box-shadow:0 6px 20px rgba(255,107,53,.35);transition:transform .15s,box-shadow .15s}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,107,53,.4)}
+    .btn-submit:active{transform:translateY(1px);box-shadow:none}
+    .privacy{text-align:center;margin-top:12px;font-size:.74rem;color:var(--gray);line-height:1.5}
+    .divider{border:none;border-top:2px dashed #F0E6D8;margin:18px 0}
+    .success-screen{display:none;text-align:center;padding:44px 28px;
+      animation:popIn .4s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes popIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+    .success-screen.show{display:block}
+    .form-content.hide{display:none}
+    .success-emoji{font-size:4rem;display:block;margin-bottom:14px}
+    .success-screen h2{font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;color:var(--orange);margin-bottom:8px}
+    .success-screen p{color:var(--gray);font-size:.92rem;line-height:1.6}
+    .success-screen .vi-text{color:var(--blue);font-size:.85rem;margin-top:6px}
+    @media(max-width:480px){
+      .form-body{padding:18px 16px 24px}
+      .spots-bar,.class-banner,.perks{margin-left:16px;margin-right:16px}
+      .row{grid-template-columns:1fr;gap:10px}
+      .tab-btn{font-size:.75rem;padding:12px 4px}
+    }
+  </style>
+</head>
+<body>
+<script>
+(function () {
+  var ALLOWED = ["https://assist9998.github.io", "http://localhost", "http://127.0.0.1"];
+  if (window.top !== window) {
+    var o = []; try { var ao = window.location.ancestorOrigins; if (ao && ao.length) o = [].slice.call(ao); } catch (e) {}
+    if (!o.length && document.referrer) { try { o = [new URL(document.referrer).origin]; } catch (e) {} }
+    if (o.length && !o.every(function (x) { return ALLOWED.some(function (a) { return x === a || x.indexOf(a + ":") === 0; }); })) { document.documentElement.innerHTML = "<body style='font-family:system-ui;padding:24px;text-align:center'>Демо открывается только на сайте автора.</body>"; }
+  }
+})();
+</script>
+<div class="doodles">
+  <span class="doodle">🎨</span><span class="doodle">🖌️</span>
+  <span class="doodle">⭐</span><span class="doodle">🌈</span>
+  <span class="doodle">✏️</span><span class="doodle">🦋</span>
+  <span class="doodle">🌸</span><span class="doodle">🎭</span>
+</div>
+
+<div class="card">
+  <div class="header">
+    <span class="header-emoji">🎨</span>
+    <h1>Art Studio Masterclass<span>Lớp Vẽ Tranh · Art Classes</span></h1>
+    <div class="address-bar">
+      📍 Sample Café · 1 Example St, Da Nang
+    </div>
+  </div>
+
+  <!-- TABS: суббота первая, потом воскресенья -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('saturday_15_00', this)">🎭 Sat Masterclass</button>
+    <button class="tab-btn" onclick="switchTab('sunday_9_00', this)">🌅 Sun Morning</button>
+    <button class="tab-btn" onclick="switchTab('sunday_15_00', this)">☀️ Sun Afternoon</button>
+  </div>
+
+  <div class="spots-bar" id="spotsBar">
+    <div class="spots-dots" id="spotsDots"></div>
+    <div class="spots-text" id="spotsText">loading...</div>
+  </div>
+
+  <div class="class-banner style-green" id="classBanner"></div>
+
+  <div class="perks" id="perksBlock" style="display:none">
+    <div class="perks-title">✨ Why choose Saturday Masterclass?</div>
+    <div class="perk-item">
+      <span class="perk-icon">👥</span>
+      <div class="perk-text">
+        <strong>Small group — 5 to 7 people max / Nhóm nhỏ 5–7 người</strong>
+        <span>Every student gets full attention · Mỗi học viên được chú ý đầy đủ</span>
+      </div>
+    </div>
+    <div class="perk-item">
+      <span class="perk-icon">🎯</span>
+      <div class="perk-text">
+        <strong>Personal approach / Cách tiếp cận cá nhân</strong>
+        <span>Lessons tailored to your level · Bài học phù hợp trình độ của bạn</span>
+      </div>
+    </div>
+    <div class="perk-item">
+      <span class="perk-icon">📈</span>
+      <div class="perk-text">
+        <strong>Fast progress / Tiến bộ nhanh chóng</strong>
+        <span>Real drawing techniques from a professional artist · Kỹ thuật vẽ thực sự từ nghệ sĩ</span>
+      </div>
+    </div>
+    <div class="perk-item">
+      <span class="perk-icon">🖌️</span>
+      <div class="perk-text">
+        <strong>Composition, shading, color theory / Bố cục, bóng đổ, lý thuyết màu</strong>
+        <span>Learn real techniques, not just free drawing · Học kỹ thuật thực sự</span>
+      </div>
+    </div>
+    <div class="perk-item">
+      <span class="perk-icon">🏆</span>
+      <div class="perk-text">
+        <strong>Professional artist instructor / Giáo viên nghệ sĩ chuyên nghiệp</strong>
+        <span>Learn from someone who truly loves art · Học từ người thực sự yêu nghệ thuật</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-body">
+    <div class="form-content" id="formContent">
+      <form id="registrationForm" onsubmit="return false">
+        <input type="hidden" name="class_id" id="classIdInput" value="saturday_15_00"/>
+
+        <!-- TAB 1: Saturday 15:00 — первая вкладка -->
+        <div class="tab-panel active" id="panel_saturday_15_00">
+          <div class="section-label">🧑 Your name / Tên bạn</div>
+          <div class="field">
+            <label>Your name <span class="vi">/ Tên của bạn</span></label>
+            <input type="text" name="parent_name_3" placeholder="Full name / Họ và tên"/>
+          </div>
+          <div class="field">
+            <label>Phone / Zalo <span class="vi">/ Điện thoại</span></label>
+            <input type="tel" name="phone_3" placeholder="+84 ... / 0..."/>
+          </div>
+          <hr class="divider"/>
+          <div class="section-label">📅 Choose date / Chọn ngày</div>
+          <div class="date-options" id="dates_saturday_15_00"></div>
+          <div class="price-reveal style-green" style="margin-top:16px">
+            🎨 150,000 c.u. · Professional Masterclass
+            <small>Small group 5–7 people · Fast progress guaranteed · Thanh toán tại chỗ<br/>Nhóm nhỏ 5–7 người · Tiến bộ nhanh chóng</small>
+          </div>
+        </div>
+
+        <!-- TAB 2: Sunday 9:00 -->
+        <div class="tab-panel" id="panel_sunday_9_00">
+          <div class="section-label">👨‍👩‍👧 Parent / Phụ huynh</div>
+          <div class="field">
+            <label>Parent's name <span class="vi">/ Tên phụ huynh</span></label>
+            <input type="text" name="parent_name" placeholder="Your full name / Họ và tên" required/>
+          </div>
+          <div class="field">
+            <label>Phone / Zalo <span class="vi">/ Điện thoại</span></label>
+            <input type="tel" name="phone" placeholder="+84 ... / 0..." required/>
+          </div>
+          <hr class="divider"/>
+          <div class="section-label">👧 Child / Bé yêu</div>
+          <div class="row">
+            <div class="field">
+              <label>Child's name <span class="vi">/ Tên bé</span></label>
+              <input type="text" name="child_name" placeholder="Name / Tên" required/>
+            </div>
+            <div class="field">
+              <label>Age <span class="vi">/ Tuổi bé</span></label>
+              <input type="number" name="child_age" placeholder="e.g. 5" min="2" max="12" required/>
+            </div>
+          </div>
+          <hr class="divider"/>
+          <div class="section-label">📅 Choose date / Chọn ngày</div>
+          <div class="date-options" id="dates_sunday_9_00"></div>
+          <div class="price-reveal style-free" style="margin-top:16px">
+            🎨 FREE · Miễn phí
+            <small>1hr lesson with teacher · 2nd hour: stay in art class or relax in the café downstairs<br/>1 giờ học với giáo viên · Giờ 2: ở lại lớp vẽ hoặc xuống tầng 1 café</small>
+          </div>
+        </div>
+
+        <!-- TAB 3: Sunday 15:00 -->
+        <div class="tab-panel" id="panel_sunday_15_00">
+          <div class="section-label">👨‍👩‍👧 Parent / Phụ huynh</div>
+          <div class="field">
+            <label>Parent's name <span class="vi">/ Tên phụ huynh</span></label>
+            <input type="text" name="parent_name_2" placeholder="Your full name / Họ và tên"/>
+          </div>
+          <div class="field">
+            <label>Phone / Zalo <span class="vi">/ Điện thoại</span></label>
+            <input type="tel" name="phone_2" placeholder="+84 ... / 0..."/>
+          </div>
+          <hr class="divider"/>
+          <div class="section-label">👧 Child / Bé yêu</div>
+          <div class="row">
+            <div class="field">
+              <label>Child's name <span class="vi">/ Tên bé</span></label>
+              <input type="text" name="child_name_2" placeholder="Name / Tên"/>
+            </div>
+            <div class="field">
+              <label>Age <span class="vi">/ Tuổi bé</span></label>
+              <input type="number" name="child_age_2" placeholder="e.g. 5" min="2" max="12"/>
+            </div>
+          </div>
+          <hr class="divider"/>
+          <div class="section-label">📅 Choose date / Chọn ngày</div>
+          <div class="date-options" id="dates_sunday_15_00"></div>
+          <div class="price-reveal style-blue" style="margin-top:16px">
+            ☕ 50,000 c.u. · includes a drink!
+            <small>1hr lesson with teacher · 2nd hour: stay in art class or relax in the café downstairs<br/>1 giờ học với giáo viên · Giờ 2: ở lại lớp vẽ hoặc xuống tầng 1 café · Thanh toán tại chỗ</small>
+          </div>
+        </div>
+
+        <hr class="divider"/>
+        <div class="section-label">💬 Notes <span style="font-weight:400;color:var(--gray);font-size:.85rem">(optional)</span></div>
+        <div class="field">
+          <textarea name="comment" placeholder="Any questions? / Bạn có câu hỏi không?"></textarea>
+        </div>
+        <div class="field">
+          <label>How did you hear about us? <span class="vi">/ Bạn biết đến qua đâu?</span></label>
+          <select name="source">
+            <option value="" disabled selected>Choose / Chọn...</option>
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="friend">Friend / Bạn bè</option>
+            <option value="zalo">Zalo</option>
+            <option value="other">Other / Khác</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">🎨 Register Now! / Đăng Ký Ngay!</button>
+        <p class="privacy">🔒 Your info is safe · Thông tin được bảo mật<br/>
+          📍 Sample Café · 1 Example St, Da Nang</p>
+      </form>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <span class="success-emoji">🥳</span>
+      <h2>You're in! Đăng ký thành công!</h2>
+      <p>We'll contact you soon to confirm your spot.<br/>See you at Sample Café! 🎨</p>
+      <p class="vi-text">Chúng tôi sẽ liên hệ sớm để xác nhận.<br/>
+        📍 1 Example St, Da Nang 🌈</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SPOTS_TAKEN = (function () {
+    function nx(dow, k) { var d = new Date(); d.setHours(0,0,0,0); var diff = dow - d.getDay(); if (diff <= 0) diff += 7; d.setDate(d.getDate() + diff + 7 * k); return formatDate(d); }
+    var o = { saturday_15_00: {}, sunday_9_00: {}, sunday_15_00: {} };
+    o.saturday_15_00[nx(6,0)] = 3; o.saturday_15_00[nx(6,1)] = 1;
+    o.sunday_9_00[nx(0,0)] = 6; o.sunday_9_00[nx(0,1)] = 2;
+    o.sunday_15_00[nx(0,0)] = 9; o.sunday_15_00[nx(0,1)] = 4;
+    return o;
+  })();
+
+  const CLASSES = {
+    saturday_15_00: {
+      realTotal: 5, visibleTotal: 5,
+      day: 6, time: '15:00 – 16:30',
+      bannerStyle: 'style-green', emoji: '🎭',
+      titleEN: 'Saturday Masterclass · Drawing Techniques',
+      detailEN: 'Small group 5–7 people · Professional artist instructor',
+      detailVI: 'Nhóm nhỏ 5–7 người · Giáo viên nghệ sĩ chuyên nghiệp'
+    },
+    sunday_9_00: {
+      realTotal: 10, visibleTotal: 10,
+      day: 0, time: '9:00 – 11:00',
+      bannerStyle: 'style-free', emoji: '🌅',
+      titleEN: 'Sunday Morning · Kids Art',
+      detailEN: '1hr lesson with teacher · 2nd hour: art class or café downstairs',
+      detailVI: '1 giờ học với giáo viên · Giờ 2: lớp vẽ hoặc café tầng 1'
+    },
+    sunday_15_00: {
+      realTotal: 10, visibleTotal: 10,
+      day: 0, time: '15:00 – 17:00',
+      bannerStyle: 'style-blue', emoji: '☀️',
+      titleEN: 'Sunday Afternoon · Kids Art + Drink',
+      detailEN: '1hr lesson with teacher · 2nd hour: art class or café downstairs',
+      detailVI: '1 giờ học với giáo viên · Giờ 2: lớp vẽ hoặc café tầng 1 · Có đồ uống'
+    }
+  };
+
+  function getDisplayTaken(classId, dateIndex, realTaken) { return realTaken; }
+
+  function isGroupClosed(classId, realTaken) {
+    return realTaken >= CLASSES[classId].realTotal;
+  }
+
+  let currentDate = {};
+
+  function formatDate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth()+1).padStart(2,'0');
+    const d = String(date.getDate()).padStart(2,'0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function getNextDays(targetDow, n) {
+    const s = [], d = new Date();
+    d.setHours(0,0,0,0);
+    const today = d.getDay();
+    let diff = targetDow - today;
+    if (diff <= 0) diff += 7;
+    d.setDate(d.getDate() + diff);
+    for (let i=0; i<n; i++) { s.push(new Date(d)); d.setDate(d.getDate()+7); }
+    return s;
+  }
+
+  const emojis = ['🌸','🌈','⭐'];
+  const viM = ['tháng 1','tháng 2','tháng 3','tháng 4','tháng 5','tháng 6',
+               'tháng 7','tháng 8','tháng 9','tháng 10','tháng 11','tháng 12'];
+  const enM = ['January','February','March','April','May','June',
+               'July','August','September','October','November','December'];
+  const dayEN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dayVI = ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+
+  function buildDateCards(classId) {
+    const cfg        = CLASSES[classId];
+    const cont       = document.getElementById('dates_' + classId);
+    const spotsTaken = SPOTS_TAKEN[classId] || {};
+    const dates      = getNextDays(cfg.day, 3);
+    cont.innerHTML   = '';
+
+    dates.forEach((date, i) => {
+      const d   = date.getDate();
+      const m   = date.getMonth();
+      const y   = date.getFullYear();
+      const val = formatDate(date);
+      const dow = date.getDay();
+
+      const realTaken = spotsTaken[val] || 0;
+      const dispTaken = getDisplayTaken(classId, i, realTaken);
+      const visTotal  = cfg.visibleTotal;
+      const left      = Math.max(visTotal - dispTaken, 0);
+      const full      = isGroupClosed(classId, realTaken);
+
+      const spotColor = full ? '#EF4444' : left <= 2 ? '#F97316' : '#6BCB77';
+      const spotText  = full
+        ? '🔴 Full / Hết chỗ'
+        : left <= 2
+          ? `🟠 ${left} left / còn ${left} chỗ`
+          : `🟢 ${left} left / còn ${left} chỗ`;
+
+      const card = document.createElement('label');
+      card.className = 'date-card' + (i===0 && !full ? ' selected' : '') + (full ? ' disabled' : '');
+      card.innerHTML = `
+        <input type="radio" name="session_date" value="${val}"
+          ${i===0 && !full ? 'checked' : ''} ${full ? 'disabled' : ''}>
+        <span class="date-emoji">${emojis[i]}</span>
+        <div class="date-info">
+          <div class="date-en">${dayEN[dow]}, ${enM[m]} ${d}, ${y}</div>
+          <div class="date-vi">${dayVI[dow]}, ngày ${d} ${viM[m]} ${y}</div>
+          <div class="date-spots" style="color:${spotColor}">${spotText}</div>
+        </div>
+        <div class="date-time-badge">${cfg.time}</div>
+        <div class="check-circle"></div>`;
+
+      card.addEventListener('click', () => {
+        if (full) return;
+        cont.querySelectorAll('.date-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        card.querySelector('input').checked = true;
+        currentDate[classId] = { val, index: i };
+        updateSpotsBar(classId, val, i);
+      });
+
+      cont.appendChild(card);
+      if (i === 0 && !full) currentDate[classId] = { val, index: 0 };
+    });
+  }
+
+  function updateSpotsBar(classId, dateVal, dateIndex) {
+    const cfg       = CLASSES[classId];
+    const realTaken = (SPOTS_TAKEN[classId] || {})[dateVal] || 0;
+    const dispTaken = getDisplayTaken(classId, dateIndex, realTaken);
+    const visTotal  = cfg.visibleTotal;
+    const left      = Math.max(visTotal - dispTaken, 0);
+
+    const dc = document.getElementById('spotsDots');
+    dc.innerHTML = '';
+    for (let i=0; i<visTotal; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i < dispTaken ? ' taken' : '');
+      dc.appendChild(dot);
+    }
+
+    const bar  = document.getElementById('spotsBar');
+    const text = document.getElementById('spotsText');
+    if (left === 0) {
+      bar.style.background  = '#FEE2E2';
+      bar.style.borderColor = '#EF4444';
+      text.style.color      = '#EF4444';
+      text.innerHTML        = `No spots left! <small>Hết chỗ rồi 😢</small>`;
+    } else if (left <= 2) {
+      bar.style.background  = '#FFF7ED';
+      bar.style.borderColor = '#F97316';
+      text.style.color      = '#F97316';
+      text.innerHTML        = `${left} spot${left>1?'s':''} left! 🔥 <small>Còn ${left} chỗ trống</small>`;
+    } else {
+      bar.style.background  = '#FFF3E0';
+      bar.style.borderColor = '#FFD93D';
+      text.style.color      = '#FF6B35';
+      text.innerHTML        = `${left} spots left! <small>Còn ${left} chỗ trống</small>`;
+    }
+  }
+
+  function updateBanner(classId) {
+    const cfg    = CLASSES[classId];
+    const banner = document.getElementById('classBanner');
+    banner.className = 'class-banner ' + cfg.bannerStyle;
+    banner.innerHTML = `
+      <span class="class-banner-icon">${cfg.emoji}</span>
+      <div class="class-banner-info">
+        <div class="class-banner-title">${cfg.titleEN}</div>
+        <div class="class-banner-detail">${cfg.detailEN}</div>
+        <div class="class-banner-detail" style="margin-top:2px;font-size:.73rem">${cfg.detailVI}</div>
+        <div class="class-banner-schedule">🕐 ${cfg.time}</div>
+      </div>`;
+    document.getElementById('perksBlock').style.display =
+      classId === 'saturday_15_00' ? 'block' : 'none';
+  }
+
+  function switchTab(classId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel_' + classId).classList.add('active');
+    document.getElementById('classIdInput').value = classId;
+    updateBanner(classId);
+    const cd = currentDate[classId];
+    if (cd) updateSpotsBar(classId, cd.val, cd.index);
+  }
+
+  // Инициализация — первая вкладка суббота
+  Object.keys(CLASSES).forEach(id => buildDateCards(id));
+  updateBanner('saturday_15_00');
+  const cd0 = currentDate['saturday_15_00'];
+  if (cd0) updateSpotsBar('saturday_15_00', cd0.val, cd0.index);
+
+  // Submit
+  document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const classId = document.getElementById('classIdInput').value;
+    const suffix  = classId === 'sunday_9_00' ? '' : classId === 'sunday_15_00' ? '_2' : '_3';
+
+    const formData = new FormData();
+    formData.append('class_id',     classId);
+    formData.append('parent_name',  document.querySelector(`[name="parent_name${suffix}"]`).value);
+    formData.append('phone',        document.querySelector(`[name="phone${suffix}"]`).value);
+    formData.append('child_name',   document.querySelector(`[name="child_name${suffix}"]`)?.value || '');
+    formData.append('child_age',    document.querySelector(`[name="child_age${suffix}"]`)?.value || '');
+    formData.append('comment',      document.querySelector('[name="comment"]').value);
+    formData.append('source',       document.querySelector('[name="source"]').value);
+
+    const activePanel = document.getElementById('panel_' + classId);
+    const checkedDate = activePanel.querySelector('input[type=radio]:checked');
+    formData.append('session_date', checkedDate ? checkedDate.value : '');
+
+    setTimeout(function () {
+      document.getElementById('formContent').classList.add('hide');
+      document.getElementById('successScreen').classList.add('show');
+      var top = document.querySelector('.card'); if (top && top.scrollIntoView) top.scrollIntoView();
+    }, 400);
+  });
+</script>
+</body>
+</html>
